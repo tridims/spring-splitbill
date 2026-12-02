@@ -1,0 +1,31 @@
+[tools]
+java = "temurin-21"
+maven = "3.9"
+
+[tasks.deps]
+description = "Pre-fetch Maven dependencies"
+run = "./mvnw dependency:go-offline"
+
+[tasks.build]
+description = "Package the application without running tests"
+run = "./mvnw clean package -DskipTests"
+
+[tasks.test]
+description = "Run the test suite"
+run = "./mvnw test"
+
+[tasks.verify]
+description = "Run a full clean build and test verification"
+run = "./mvnw clean verify"
+
+[tasks.run]
+description = "Start the Spring Boot app on port 4110"
+run = "./mvnw spring-boot:run"
+
+[tasks.docker-build]
+description = "Build the Docker image"
+run = "docker build -t split-bill-api ."
+
+[tasks.docker-run]
+description = "Run the Docker container on port 4110"
+run = "docker run --rm -p 4110:4110 split-bill-api"
