@@ -128,7 +128,16 @@ curl -s http://localhost:4110/api/v1/groups/$GROUP_ID/settlement
 
 ## Personalization (Service Charge)
 
-The settlement response includes `service_charge_pct` and `service_charge_amount`, calculated at runtime from `app.personalization.github-username` (configurable via `APP_GITHUB_USERNAME`, never hardcoded).
+**GitHub username:** `tridims`
+
+The lowercase ASCII sum of the username is `116 + 114 + 105 + 100 + 105 + 109 + 115 = 764`, so:
+
+- `service_charge_pct = 764 % 10 = 4` (4%)
+- `service_charge_amount = 4% of total group expenses`
+
+For example, `total_expenses = 345.00` returns `service_charge_amount = 13.80`, and `total_expenses = 385.00` returns `service_charge_amount = 15.40`.
+
+Both fields are computed at runtime from `app.personalization.github-username` (default `tridims`, override with `APP_GITHUB_USERNAME`); the percentage is not hardcoded. The service charge is informational only and does not change participant balances or settlement transfers.
 
 ## Hardest Design Decision
 
